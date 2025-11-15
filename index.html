@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+	<head>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kablammo&family=Limelight&family=Pacifico&display=swap" rel="stylesheet">
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width,initial-scale=1" />
+		<title>Happy 6th Birthday!</title>
+		<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&display=swap" rel="stylesheet">
+		<style>
+			:root{
+				--sea-1:#9be7ff;
+				--sea-2:#68d6ff;
+				--accent:#ff9acc;
+				--sand:#ffdca8;
+				--text:#034047;
+			}
+			/* Use fonts from the provided Google Fonts link:
+			   - Limelight for body (clean readable decorative)
+			   - Kablammo for large title
+			   - Pacifico for subtitle */
+			html,body{height:100%;margin:0;font-family:'Limelight', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial}
+			body{
+				background: radial-gradient(ellipse at 30% 10%, rgba(255,255,255,0.35), transparent 20%), linear-gradient(180deg,var(--sea-1),var(--sea-2));
+				display:flex;align-items:center;justify-content:center;padding:24px;
+				color:var(--text);
+			}
+			.card{
+				width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.15), rgba(255,255,255,0.05));
+				border-radius:20px;padding:28px;box-shadow:0 10px 30px rgba(3,64,71,0.18);overflow:hidden;position:relative;
+			}
+			.top{
+				display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+			}
+			/* Title uses Kablammo, subtitle uses Pacifico from the provided link */
+			.title{font-family:'Kablammo', 'Limelight', system-ui, sans-serif; font-size:36px;color:#fff;text-shadow:0 4px 12px rgba(1,22,28,0.6);margin:0}
+			.subtitle{font-family:'Pacifico', 'Limelight', system-ui, sans-serif; color:#00373b; font-size:18px;margin:0;background:linear-gradient(90deg,var(--sand),rgba(255,255,255,0.6));padding:6px 10px;border-radius:999px}
+
+			.ocean{
+				margin-top:18px;background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border-radius:16px;padding:22px;position:relative;overflow:hidden;
+			}
+
+			/* Mermaid SVG container */
+			.mermaid-wrap{display:flex;align-items:center;justify-content:center;gap:20px;padding:6px}
+			.mermaid{
+				width:320px;max-width:55%;filter:drop-shadow(0 6px 18px rgba(2,33,40,0.4));
+			}
+
+			/* Bubbles */
+			.bubble{position:absolute;border-radius:50%;background:rgba(255,255,255,0.55);mix-blend-mode:screen}
+			.bubble.small{width:14px;height:14px;left:12%;bottom:40%;animation:rise 6s linear infinite}
+			.bubble.mid{width:22px;height:22px;left:70%;bottom:10%;animation:rise 8s linear infinite}
+			.bubble.big{width:36px;height:36px;left:44%;bottom:20%;animation:rise 10s linear infinite}
+			@keyframes rise{0%{transform:translateY(0) scale(0.8);opacity:0.9}100%{transform:translateY(-420px) scale(1.05);opacity:0.1}}
+
+			/* Tail animation */
+			.tail-wave{transform-origin:50% 20%;animation:tail 1s ease-in-out infinite}
+			@keyframes tail{0%{transform:rotate(-6deg)}50%{transform:rotate(4deg)}100%{transform:rotate(-6deg)}}
+
+			/* Seafloor */
+			.seafloor{height:72px;background:linear-gradient(180deg,var(--sand),#ffd59b);border-radius:12px;margin-top:14px;display:flex;align-items:flex-end;padding:10px;gap:8px}
+			.seaweed{width:28px;height:48px;background:linear-gradient(180deg,#3ccf7a,#2a9a58);border-radius:20px 20px 4px 4px;transform-origin:center bottom;animation:swish 3s ease-in-out infinite}
+			.seaweed.two{height:62px;background:linear-gradient(180deg,#44d384,#2da164);animation-delay:0.4s}
+			@keyframes swish{0%{transform:translateX(0) rotate(0)}50%{transform:translateX(4px) rotate(4deg)}100%{transform:translateX(0) rotate(0)}}
+
+			.controls{position:absolute;right:18px;top:18px;display:flex;gap:8px}
+			.btn{background:linear-gradient(180deg,#fff, #ffe6f0);border:none;padding:8px 12px;border-radius:999px;cursor:pointer;font-weight:700}
+
+			/* Responsive */
+			@media (max-width:720px){.title{font-size:28px}.mermaid{width:220px}}
+		</style>
+	</head>
+	<body>
+		<div class="card" role="main" aria-label="Birthday card">
+			<div class="top">
+				<h1 class="title">Happy 6th Birthday!</h1>
+				<div class="controls">
+					<button id="confettiBtn" class="btn" title="Throw confetti">🎉 Confetti</button>
+					<button id="wishBtn" class="btn" title="Make a wish">✨ Make a Wish</button>
+				</div>
+			</div>
+
+			<p class="subtitle">Dive into a magical mermaid adventure under the sea!</p>
+
+			<div class="ocean">
+				<div class="mermaid-wrap">
+					<!-- Simple friendly mermaid SVG (kid-friendly) -->
+					<svg class="mermaid" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<defs>
+							<linearGradient id="g1" x1="0" x2="1">
+								<stop offset="0" stop-color="#ffd0f0"/>
+								<stop offset="1" stop-color="#ff9acc"/>
+							</linearGradient>
+							<linearGradient id="g2" x1="0" x2="1">
+								<stop offset="0" stop-color="#7ee6c7"/>
+								<stop offset="1" stop-color="#4ccf9a"/>
+							</linearGradient>
+						</defs>
+						<!-- body -->
+						<g transform="translate(30,20)">
+							<circle cx="80" cy="40" r="28" fill="#ffd3b8"/>
+							<ellipse cx="80" cy="70" rx="34" ry="30" fill="#ffd3b8"/>
+							<path d="M60 88 C46 108,40 130,38 150 C58 142,86 146,108 160 C120 168,150 172,180 168 C190 164,208 150,216 132 C210 154,188 176,156 180 C128 184,102 176,88 164 C70 148,64 120,60 88 Z" fill="url(#g1)"/>
+							<!-- tail -->
+							<g class="tail-wave" transform="translate(148,152)">
+								<path d="M0 0 C20 20,48 20,72 0 C56 16,56 42,72 58 C36 40,10 38,0 58 Z" fill="url(#g2)"/>
+							</g>
+							<!-- hair -->
+							<path d="M62 26 C40 24,24 56,44 72 C54 82,74 86,98 70 C92 46,82 32,62 26 Z" fill="#ffb3e6" opacity="0.95"/>
+							<!-- smile/eyes -->
+							<circle cx="72" cy="36" r="3" fill="#2a2a2a"/>
+							<circle cx="88" cy="36" r="3" fill="#2a2a2a"/>
+							<path d="M72 46 Q80 52,88 46" stroke="#2a2a2a" stroke-width="2" fill="none" stroke-linecap="round"/>
+						</g>
+					</svg>
+
+					<!-- A friendly starfish (SVG) -->
+					<svg width="140" height="140" viewBox="0 0 100 100" aria-hidden="true">
+						<path d="M50 8 L60 40 L94 44 L68 64 L76 96 L50 78 L24 96 L32 64 L6 44 L40 40 Z" fill="#ffd166" stroke="#ffb347" stroke-width="2"/>
+						<circle cx="50" cy="50" r="6" fill="#ff9acc"/>
+					</svg>
+				</div>
+
+				<!-- Floating bubbles -->
+				<div class="bubble small" aria-hidden="true"></div>
+				<div class="bubble mid" aria-hidden="true"></div>
+				<div class="bubble big" aria-hidden="true"></div>
+
+				<div class="seafloor">
+					<div class="seaweed"></div>
+					<div class="seaweed two"></div>
+					<div style="flex:1"></div>
+					<div style="width:52px;height:20px;background:#ffcfb3;border-radius:6px"></div>
+				</div>
+			</div>
+		</div>
+
+		<canvas id="confettiCanvas" style="position:fixed;left:0;top:0;pointer-events:none;z-index:9999"></canvas>
+
+		<script>
+			// Simple confetti: colored circles that fall and fade
+			const confettiBtn = document.getElementById('confettiBtn');
+			const wishBtn = document.getElementById('wishBtn');
+			const canvas = document.getElementById('confettiCanvas');
+			const ctx = canvas.getContext('2d');
+			let particles = [];
+			function resize(){canvas.width = innerWidth; canvas.height = innerHeight}
+			window.addEventListener('resize', resize); resize();
+
+			function rand(min,max){return Math.random()*(max-min)+min}
+			function spawnConfetti(x,y){
+				for(let i=0;i<40;i++){
+					particles.push({x, y, vx:rand(-4,4), vy:rand(-8,-2), r:rand(4,9), col: ['#ff9acc','#ffd166','#8be7c6','#66d9ff'][Math.floor(rand(0,4))], life: rand(60,120)})
+				}
+			}
+			function update(){
+				ctx.clearRect(0,0,canvas.width,canvas.height);
+				for(let i=particles.length-1;i>=0;i--){
+					const p = particles[i];
+					p.vy += 0.16; p.x += p.vx; p.y += p.vy; p.life--;
+					ctx.beginPath(); ctx.fillStyle = p.col; ctx.globalAlpha = Math.max(0, p.life/120); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fill();
+					if(p.y > canvas.height + 40 || p.life <= 0) particles.splice(i,1);
+				}
+				requestAnimationFrame(update);
+			}
+			requestAnimationFrame(update);
+
+			confettiBtn.addEventListener('click', (e)=>{const r = e.currentTarget.getBoundingClientRect(); spawnConfetti(r.left + r.width/2, r.top + r.height/2)});
+
+			// Wish button: small animation + message
+			wishBtn.addEventListener('click', ()=>{
+				spawnConfetti(window.innerWidth/2, 120);
+				alert('Make a big wish! 🎂');
+			});
+		</script>
+	</body>
+</html>
+
